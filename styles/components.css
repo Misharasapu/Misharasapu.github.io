@@ -647,12 +647,18 @@
   opacity: 0;
 }
 
-.is-playing .tyre-tread {
-  animation: tyre-wear var(--tyre-tread) var(--ease-out) var(--cover-d1) both;
-}
-
 .tyre-tread {
   stroke-width: 3;
+}
+
+/* Worn tread: a thick new tread fades out over the thin worn one */
+.tyre-tread--new {
+  stroke-width: 8;
+  opacity: 0;
+}
+
+.is-playing .tyre-tread--new {
+  animation: tyre-wear var(--tyre-tread) var(--ease-out) var(--cover-d1) both;
 }
 
 .is-playing .tyre-bar {
@@ -679,8 +685,8 @@
 }
 
 @keyframes tyre-wear {
-  from { stroke-width: 8; }
-  to { stroke-width: 3; }
+  from { opacity: 1; }
+  to { opacity: 0; }
 }
 
 @keyframes grow {
@@ -694,8 +700,8 @@
 }
 
 @keyframes verdict {
-  from { fill: var(--steel); }
-  to { fill: var(--amber); }
+  from { opacity: 0.35; }
+  to { opacity: 1; }
 }
 
 /* Metric variants: a target is not a measurement, a count is not a score */
@@ -807,10 +813,8 @@
 
 /* ---------- Shared cover template ----------
    Primitives every cover can use. Resting state = final frame. */
-.cv-draw {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-}
+/* Lines draw on with a clip-path wipe (AGENTS.md: transform, opacity, clip-path only).
+   The negative inset keeps straight lines, whose box has no height, from being clipped. */
 
 .is-playing .cv-draw {
   animation: cv-draw var(--cover-draw) var(--ease-out) both;
@@ -859,12 +863,12 @@
 .is-playing .d9 { animation-delay: var(--cover-d9); }
 .is-playing .d10 { animation-delay: var(--cover-d10); }
 
-@keyframes cv-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes cv-draw { from { clip-path: inset(-4px 100% -4px -4px); } to { clip-path: inset(-4px -4px -4px -4px); } }
 @keyframes cv-pop { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 @keyframes cv-grow-up { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 @keyframes cv-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes cv-rise { from { transform: translateY(10px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-@keyframes cv-hot-stroke { from { stroke: var(--slate); } to { stroke: var(--amber); } }
+@keyframes cv-hot-stroke { from { opacity: 0.35; } to { opacity: 1; } }
 @keyframes cv-scroll { from { transform: translateY(0); } to { transform: translateY(-96px); } }
 @keyframes cv-drift-a { from { transform: translate(20px, 14px); opacity: 0.3; } to { transform: none; opacity: 1; } }
 @keyframes cv-drift-b { from { transform: translate(-18px, 12px); opacity: 0.3; } to { transform: none; opacity: 1; } }
