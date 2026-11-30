@@ -266,6 +266,43 @@
   padding: var(--s-4);
 }
 
+/* A card left alone on the last row spans it, cover on the left at one column's width */
+@media (min-width: 40rem) and (max-width: 63.99rem) {
+  .more > .card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    flex-direction: row;
+  }
+
+  .more > .card:last-child:nth-child(odd) .card__cover {
+    flex: 0 0 calc((100% - var(--s-4)) / 2);
+    border-bottom: 0;
+    border-right: 1px solid var(--gunmetal);
+    border-radius: var(--radius) 0 0 var(--radius);
+  }
+
+  .more > .card:last-child:nth-child(odd) .card__body {
+    justify-content: center;
+  }
+}
+
+@media (min-width: 64rem) {
+  .more > .card:last-child:nth-child(3n + 1) {
+    grid-column: 1 / -1;
+    flex-direction: row;
+  }
+
+  .more > .card:last-child:nth-child(3n + 1) .card__cover {
+    flex: 0 0 calc((100% - 2 * var(--s-4)) / 3);
+    border-bottom: 0;
+    border-right: 1px solid var(--gunmetal);
+    border-radius: var(--radius) 0 0 var(--radius);
+  }
+
+  .more > .card:last-child:nth-child(3n + 1) .card__body {
+    justify-content: center;
+  }
+}
+
 .more .card__title {
   font-size: 1.15rem;
 }
@@ -594,4 +631,213 @@
   max-height: 30rem;
   width: auto;
   margin-inline: auto;
+}
+
+/* ================= No Slop Allowed case study ================= */
+
+/* The award strip leads the page, so it sits closer to the outcome line */
+.case__metrics--lead {
+  margin-top: var(--s-6);
+}
+
+.prose * + h3 {
+  margin-top: var(--s-4);
+}
+
+.prose ol {
+  margin: 0;
+  padding-left: 1.4em;
+  display: grid;
+  gap: var(--s-2);
+}
+
+/* Tables of words rather than numbers: left-aligned and allowed to wrap */
+.data-table--text th,
+.data-table--text td {
+  text-align: left;
+  white-space: normal;
+  vertical-align: top;
+}
+
+.data-table--text th:last-child,
+.data-table--text td:last-child {
+  white-space: nowrap;
+}
+
+.data-table--text td:nth-child(3) {
+  min-width: 16rem;
+  color: var(--steel);
+}
+
+/* Judge verdict excerpt: two takes and the route between them */
+.verdict__sheet {
+  display: grid;
+  max-width: 54rem;
+}
+
+.take {
+  background: var(--carbon);
+  border: 1px solid var(--gunmetal);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.take__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-4);
+  padding: var(--s-3) var(--s-4);
+  border-bottom: 1px solid var(--gunmetal);
+}
+
+.take__head h4 {
+  font-size: 1.0625rem;
+}
+
+.status {
+  font-family: var(--font-data);
+  font-variation-settings: "wdth" var(--wdth-data);
+  font-size: var(--step-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--steel);
+  white-space: nowrap;
+}
+
+.status--fail {
+  color: var(--amber);
+}
+
+.checks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checks li {
+  display: grid;
+  grid-template-columns: 2.75rem 9.5rem 3.25rem minmax(0, 1fr);
+  gap: var(--s-1) var(--s-3);
+  align-items: baseline;
+  padding: var(--s-3) var(--s-4);
+}
+
+.checks li + li {
+  border-top: 1px solid var(--gunmetal);
+}
+
+.checks li.is-fail {
+  background: color-mix(in srgb, var(--amber) 7%, var(--carbon));
+}
+
+.checks__id {
+  font-family: var(--font-data);
+  font-variation-settings: "wdth" var(--wdth-data);
+  font-size: 0.8125rem;
+  color: var(--steel);
+}
+
+.checks__name {
+  font-size: var(--step-small);
+  font-weight: 500;
+}
+
+.checks__reason {
+  font-size: var(--step-small);
+  line-height: 1.45;
+  color: color-mix(in srgb, var(--frost) 85%, var(--steel));
+}
+
+@media (max-width: 40rem) {
+  .checks li {
+    grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  }
+
+  .checks__reason {
+    grid-column: 2 / -1;
+  }
+}
+
+/* The route: a connector line from one take to the next, with the fix on it */
+.route {
+  position: relative;
+  display: grid;
+  gap: var(--s-2);
+  margin-left: var(--s-6);
+  padding: var(--s-5) 0 var(--s-5) var(--s-5);
+  border-left: 1px solid var(--slate);
+  max-width: var(--measure);
+}
+
+.route::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  bottom: 2px;
+  width: 7px;
+  height: 7px;
+  border-right: 1px solid var(--slate);
+  border-bottom: 1px solid var(--slate);
+  transform: rotate(45deg);
+}
+
+.route p:not(.label) {
+  color: var(--frost);
+  font-size: var(--step-small);
+  line-height: 1.5;
+}
+
+.route__key {
+  font-family: var(--font-data);
+  font-variation-settings: "wdth" var(--wdth-data);
+  font-size: var(--step-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--steel);
+  margin-right: var(--s-2);
+}
+
+/* Before and after: two quoted instructions side by side */
+.compare {
+  display: grid;
+  gap: var(--s-4);
+  max-width: 54rem;
+}
+
+@media (min-width: 44rem) {
+  .compare {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.compare__item {
+  display: grid;
+  align-content: start;
+  gap: var(--s-3);
+  padding: var(--s-5);
+  background: var(--carbon);
+  border: 1px solid var(--gunmetal);
+  border-radius: var(--radius);
+}
+
+.compare blockquote {
+  margin: 0;
+  font-size: var(--step-body);
+  line-height: 1.5;
+  color: var(--frost);
+}
+
+.compare blockquote::before {
+  content: "\201C";
+}
+
+.compare blockquote::after {
+  content: "\201D";
+}
+
+.compare__note {
+  color: var(--steel);
+  font-size: var(--step-small);
 }

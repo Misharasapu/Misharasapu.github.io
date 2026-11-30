@@ -349,11 +349,13 @@
           ty = (dy / d) * f;
         }
       }
-      ox[i] += (tx - ox[i]) * 0.14;
-      oy[i] += (ty - oy[i]) * 0.14;
-      if (Math.abs(ox[i]) > 0.05 || Math.abs(oy[i]) > 0.05 || tx || ty) moving = true;
+      const sx = (tx - ox[i]) * 0.14, sy = (ty - oy[i]) * 0.14;
+      ox[i] += sx;
+      oy[i] += sy;
+      // Moving only while the offset still changes, so a resting cursor lets the loop stop
+      if (Math.abs(sx) > 0.01 || Math.abs(sy) > 0.01) moving = true;
     }
-    springsActive = moving || !!pointer;
+    springsActive = moving;
   }
 
   // ---------- Wire up ----------
@@ -424,6 +426,7 @@
       });
       canvas.addEventListener("pointerleave", () => {
         pointer = null;
+        springsActive = true;
         kick();
       });
     }

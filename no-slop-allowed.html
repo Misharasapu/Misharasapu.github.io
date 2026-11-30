@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>No Slop Allowed hackathon, 1st place | Mishara Sapukotanage</title>
+  <meta name="description" content="1st of 20 teams at the 36 Labs x fal No Slop Allowed hackathon: a self-improving harness that turns a two-line brief into a finished AI video ad. I designed the harness and built its evaluation, feedback and reliability layers.">
+  <link rel="canonical" href="https://misharasapu.github.io/no-slop-allowed.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Mishara Sapukotanage">
+  <meta property="og:title" content="No Slop Allowed: a self-improving AI video harness">
+  <meta property="og:description" content="1st place of 20 teams. A pass/fail judge watches every take against named failure modes and sends each failure back into the pipeline as a specific fix.">
+  <meta property="og:url" content="https://misharasapu.github.io/no-slop-allowed.html">
+  <meta property="og:image" content="https://misharasapu.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mishara Sapukotanage: portfolio of computer vision, LLM and data science projects">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#07090c">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..700&amp;family=Instrument+Sans:wght@400..600&amp;family=Martian+Mono:wdth,wght@87.5,400..500&amp;display=swap">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/pages.css">
+  <script src="scripts/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="index.html">MS <span class="wordmark__full">Mishara Sapukotanage</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html#work">Work</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+      <header class="case__head wrap">
+        <a class="back" href="index.html#work"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>All work</a>
+        <h1 class="case__title">No Slop Allowed: a self-improving AI video harness</h1>
+        <p class="case__outcome">1st place of 20 teams at the 36 Labs x fal hackathon in London. In six hours we built a system that turns a two-line product brief into a finished video ad with no human input. I designed the harness and built the part that judges every take, explains its verdict and sends each failure back as a specific fix.</p>
+        <div class="actions">
+          <a class="btn btn--ghost" href="https://github.com/Misharasapu/no-slop-allowed">Code on GitHub</a>
+        </div>
+
+        <div class="case__metrics case__metrics--lead">
+          <ul class="metrics" aria-label="Hackathon result">
+            <li class="metric metric--fact">
+              <span class="metric__value">1st of 20</span>
+              <span class="metric__name">Teams</span>
+              <span class="metric__context">36 Labs x fal No Slop Allowed hackathon, London, 28 November 2026</span>
+            </li>
+            <li class="metric metric--fact">
+              <span class="metric__value">$2,500</span>
+              <span class="metric__name">First prize</span>
+              <span class="metric__context">A 6-hour build by a team of three</span>
+            </li>
+            <li class="metric metric--fact">
+              <span class="metric__value">Both votes</span>
+              <span class="metric__name">Panel and audience</span>
+              <span class="metric__context">Highest vote from the 36 Labs judging panel and the highest audience vote</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="case__intro">
+          <dl class="spec">
+            <div class="spec__row"><dt>Context</dt><dd>36 Labs x fal hackathon, Ramen Space, London. 20 teams, 6 hours</dd></div>
+            <div class="spec__row"><dt>Date</dt><dd>28 November 2026</dd></div>
+            <div class="spec__row"><dt>My part</dt><dd>Designed the end-to-end harness: the data flow between stages, the evaluation layer and the self-improving feedback loop. Built the evaluation, feedback routing and reliability layers. Co-presented the evaluation story in the finalist pitch</dd></div>
+            <div class="spec__row"><dt>Team</dt><dd>Andreas Trolle implemented the generation pipeline (planner, scene retrieval, rendering) and the web UI. Nisith worked on the frame library</dd></div>
+            <div class="spec__row"><dt>My stack</dt><dd>Python, Gemini (video judge), Qwen on Groq (fallback judge), ffmpeg, JSON traces</dd></div>
+            <div class="spec__row"><dt>Team stack</dt><dd>Claude Opus via fal, GPT-OSS on Groq, text embeddings, Seedance and MiniMax on fal, Next.js</dd></div>
+            <div class="spec__row"><dt>Status</dt><dd>Hackathon build, code public</dd></div>
+            <div class="spec__row spec__row--wide"><dt>Links</dt><dd><a href="https://github.com/Misharasapu/no-slop-allowed">Code on GitHub</a> &middot; <a href="https://github.com/Andreaswt/no-slop-allowed">Original team repo</a></dd></div>
+          </dl>
+
+          <div class="diagram">
+            <div class="diagram__lane" role="group" aria-labelledby="lane-gen">
+              <p class="label" id="lane-gen">Generation pipeline, built by my teammates</p>
+              <ol class="flow" aria-label="Generation pipeline steps">
+                <li class="flow__step"><span class="label">01</span><b>Brief</b><span>Product name, URL and two lines, with no creative direction</span></li>
+                <li class="flow__step"><span class="label">02</span><b>Scene</b><span>Embedding search over 339 frames from 16 classic films</span></li>
+                <li class="flow__step"><span class="label">03</span><b>Plan</b><span>An LLM writes concepts; a director pass sharpens the best one</span></li>
+                <li class="flow__step"><span class="label">04</span><b>Frame</b><span>The film frame is outpainted to vertical 9:16</span></li>
+                <li class="flow__step"><span class="label">05</span><b>Render</b><span>Image-to-video on fal, with the product as a reference image</span></li>
+              </ol>
+            </div>
+            <div class="diagram__lane" role="group" aria-labelledby="lane-eval">
+              <p class="label" id="lane-eval">Evaluation loop, my part</p>
+              <ol class="flow" aria-label="Evaluation loop steps">
+                <li class="flow__step"><span class="label">06</span><b>Gate</b><span>Free ffmpeg checks for a broken clip or black and frozen frames</span></li>
+                <li class="flow__step"><span class="label">07</span><b>Judge</b><span>Gemini watches the whole clip and answers 18 pass/fail checks in one call</span></li>
+                <li class="flow__step"><span class="label">08</span><b>Route</b><span>A failure goes back as a prompt rewrite (to 03) or a new seed (to 05)</span></li>
+                <li class="flow__step flow__step--out"><span class="label">09</span><b>Ship</b><span>The best take becomes the final video; every step is logged to traces.json</span></li>
+              </ol>
+            </div>
+            <p class="diagram__note">A failed take loops from 08 back to 03 or 05 until a take passes, the retries run out or the 12-minute budget is reached.</p>
+          </div>
+        </div>
+      </header>
+
+      <div class="wrap">
+        <section class="case-section" aria-labelledby="problem">
+          <h2 id="problem">Problem</h2>
+          <div class="case-section__body">
+            <div class="prose">
+              <p>Generating an AI video takes seconds. Knowing whether the result is any good, automatically, and doing something useful when it is not, is the hard part. That was the real challenge the hackathon set.</p>
+              <p>The rules made it concrete: a brief goes in and a finished video comes out, with no human input. Three hidden briefs were released live (a fashion house, the hackathon itself and a musician) and had to be run and submitted within 31 minutes, with no manual edits. Only one of the three is a physical product.</p>
+              <p>Before the harness, a person picked the best take by hand, which the hidden-brief run did not allow. The first automated judge averaged five 1-to-10 scores, so a funny clip with the wrong product could still pass.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="case-section" aria-labelledby="built">
+          <h2 id="built">What we built</h2>
+          <div class="case-section__body">
+            <div class="prose">
+              <p>Instead of a generic advert, the system takes a real frame from a well-known film and continues it as a short comic scene in which the product changes what happens. Familiar footage reads as less like AI slop than a scene invented from nothing, and the product has to show what it actually does.</p>
+              <p>We prepared a library of 339 keyframes from 16 films in advance. For each brief, scenes are retrieved by embedding similarity, an LLM writes concepts around randomly chosen creative angles, the frame is outpainted to vertical 9:16 and an image-to-video model renders the take. A fresh random seed per run means two runs on the same brief give different videos.</p>
+              <p>No generated frames appear on this page. The scenes come from copyrighted films and the products carry brand logos, so the evidence shown here is the harness design and its own trace logs.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="case-section" aria-labelledby="my-part">
+          <h2 id="my-part">My part: the evaluation harness</h2>
+          <div class="case-section__body">
+            <div class="prose">
+              <h3>Error analysis before any checks</h3>
+              <p>I watched real outputs before writing a single check. Faces drifted in all three early clips, a tablet screen showed gibberish text and one clip had five seconds of dead air. I added creator complaints about other video models and named each failure. The result was a taxonomy of 24 failure modes: 15 seen in our own outputs and 9 from creator reports.</p>
+            </div>
+
+            <div class="decision">
+              <h3>Key decision: pass/fail per named failure, not an averaged score</h3>
+              <p>An average lets a fatal flaw through: a funny clip with the wrong product still scored well. A named failure cannot hide, and it doubles as an instruction, because "garbled text on the tablet at 7s" tells the pipeline what to fix in a way a single score never can. Models also score 1 to 10 inconsistently, so each check is one narrow yes/no question.</p>
+            </div>
+
+            <div class="prose">
+              <h3>Severity tiers, so only failures that matter block a release</h3>
+              <p>Blocking on everything would mean nothing ever ships, so I sorted the checks into three tiers. A check is must-pass only if a normal viewer would notice it in one watch, it breaks the ad or looks like slop, a retry can fix it, and we had seen it in our own clips.</p>
+            </div>
+
+            <div class="table-scroll" tabindex="0" role="region" aria-labelledby="tiers-caption">
+              <table class="data-table data-table--text">
+                <caption id="tiers-caption">The six must-pass checks and where each failure is sent. Two gate checks run first in ffmpeg at no cost (broken clip; black or frozen frames). Twelve info checks, such as anatomy, continuity and lighting drift, are logged and never block.</caption>
+                <thead>
+                  <tr><th scope="col">Check</th><th scope="col">Failure</th><th scope="col">What it looks like</th><th scope="col">Sent back as</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">F4</th><td>Product missing</td><td>The product never appears, or only for a moment</td><td>Prompt rewrite</td></tr>
+                  <tr><th scope="row">F5</th><td>Product wrong</td><td>Shape, colour or logo does not match the reference image</td><td>Prompt rewrite</td></tr>
+                  <tr><th scope="row">F6</th><td>Garbled text</td><td>Nonsense letters on screens, labels or logos</td><td>Prompt rewrite</td></tr>
+                  <tr><th scope="row">F7</th><td>Face drift</td><td>An actor turns into a different-looking person partway through</td><td>New seed</td></tr>
+                  <tr><th scope="row">F11</th><td>Dead air</td><td>Nothing happens for several seconds</td><td>Prompt rewrite</td></tr>
+                  <tr><th scope="row">F13</th><td>Product's point unclear</td><td>A viewer would not know what the product does</td><td>Prompt rewrite</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="prose">
+              <h3>Explainable verdicts</h3>
+              <p>Gemini watches the whole clip alongside the product's reference image and answers all 18 checks in one call, returning JSON. Every must-pass check carries a short timestamped reason, passes included, so anyone can see why a take shipped or did not. Below is a real excerpt from the first verified end-to-end run.</p>
+            </div>
+
+            <figure class="figure verdict">
+              <div class="verdict__sheet">
+                <section class="take" aria-labelledby="take-1">
+                  <header class="take__head">
+                    <h4 id="take-1">Take 01</h4>
+                    <span class="status status--fail">Fail: F6</span>
+                  </header>
+                  <ol class="checks" aria-label="Take 01 must-pass checks">
+                    <li><span class="checks__id">F4</span><span class="checks__name">Product missing</span><span class="status">Pass</span><q class="checks__reason">The product interface is shown clearly on screen for several seconds.</q></li>
+                    <li><span class="checks__id">F5</span><span class="checks__name">Product wrong</span><span class="status">Pass</span><q class="checks__reason">The UI layout and logo match the reference design.</q></li>
+                    <li class="is-fail"><span class="checks__id">F6</span><span class="checks__name">Garbled text</span><span class="status status--fail">Fail</span><q class="checks__reason">Garbled text and distorted words appear on the tablet screen around 7s and 12s.</q></li>
+                    <li><span class="checks__id">F7</span><span class="checks__name">Face drift</span><span class="status">Pass</span><q class="checks__reason">Actor facial features remain consistent across shots.</q></li>
+                    <li><span class="checks__id">F11</span><span class="checks__name">Dead air</span><span class="status">Pass</span><q class="checks__reason">Continuous physical action occurs throughout the clip without delays.</q></li>
+                    <li><span class="checks__id">F13</span><span class="checks__name">Point unclear</span><span class="status">Pass</span><q class="checks__reason">Demonstrates transforming spoken orders into structured digital notes.</q></li>
+                  </ol>
+                </section>
+
+                <div class="route">
+                  <p class="label">Routed to: prompt rewrite</p>
+                  <p><span class="route__key">Fix</span> <q>Replace detailed readable text on the tablet with simplified UI icons or reaction shots to avoid text distortion.</q></p>
+                </div>
+
+                <section class="take" aria-labelledby="take-2">
+                  <header class="take__head">
+                    <h4 id="take-2">Take 02</h4>
+                    <span class="status">Pass: shipped</span>
+                  </header>
+                  <ol class="checks" aria-label="Take 02 must-pass checks">
+                    <li><span class="checks__id">F4</span><span class="checks__name">Product missing</span><span class="status">Pass</span><q class="checks__reason">Passed: Granola app interface displayed clearly on the tablet and end screen.</q></li>
+                    <li><span class="checks__id">F5</span><span class="checks__name">Product wrong</span><span class="status">Pass</span><q class="checks__reason">Passed: UI logo, layout, and text styling match reference standard.</q></li>
+                    <li><span class="checks__id">F6</span><span class="checks__name">Garbled text</span><span class="status">Pass</span><q class="checks__reason">Passed: Text overlay remains legible and free of garbled artifacts.</q></li>
+                    <li><span class="checks__id">F7</span><span class="checks__name">Face drift</span><span class="status">Pass</span><q class="checks__reason">Passed: Character identities remain consistent across shots.</q></li>
+                    <li><span class="checks__id">F11</span><span class="checks__name">Dead air</span><span class="status">Pass</span><q class="checks__reason">Passed: Continuous physical action and dialogue throughout clip.</q></li>
+                    <li><span class="checks__id">F13</span><span class="checks__name">Point unclear</span><span class="status">Pass</span><q class="checks__reason">Passed: Demonstrates AI note taking functionality in real-time.</q></li>
+                  </ol>
+                </section>
+              </div>
+              <figcaption><span class="label">From traces.json</span>The first verified run, on the Granola starter brief (an AI meeting notepad), 28 November 2026. Reasons are the judge's own words, unedited. The two gate checks and the twelve info checks, all passed, are left out.</figcaption>
+            </figure>
+
+            <div class="prose">
+              <h3>Feedback the pipeline can act on</h3>
+              <p>Each failure carries a route. Failures that wording can fix go back to the planner LLM, which rewrites the prompt as a positive instruction. Random glitches such as face drift keep the prompt and re-shoot with a new seed.</p>
+              <p>The judge also receives fix guidance for each check, so it works around model weaknesses instead of asking the model to try harder. Video models cannot render readable text, so the fix for garbled text is to remove the text and show the result through a reaction. The best take is then chosen by whether it passed, then by must-pass checks passed, then by fewest info failures.</p>
+
+              <h3>Reliability for a live, time-boxed run</h3>
+              <ul>
+                <li>A three-model Gemini fallback chain that steps down on rate limits and server errors, with capped retries so a busy model fails fast.</li>
+                <li>A second judge: if Gemini fails, Qwen on Groq judges a frame contact sheet plus an audio transcript on the six must-pass checks only, sized to fit Groq's free limit of 7,000 input tokens per minute.</li>
+                <li>An "unjudged" safety net: if both judges fail, the take is kept, ranked last, and the run still finishes with a video.</li>
+                <li>A 12-minute time budget: no new take starts if it would end after 12 minutes, so the hidden briefs fit the rules' 20-minute window when run in parallel.</li>
+                <li>Every verdict, reason, retry, model and cost is logged to traces.json, which the team's web UI reads to show how many checks passed. I also kept a 19-entry decisions log, each entry with the alternatives we rejected.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="case-section" aria-labelledby="broke">
+          <h2 id="broke">What broke and how I fixed it</h2>
+          <div class="case-section__body">
+            <div class="prose">
+              <p>The first full end-to-end run crashed, with three failures stacked on top of each other: a 120 s timeout I had set made Gemini return a 504 error, the Qwen fallback request was 2% over Groq's token limit, and with both judges down the run died without a video.</p>
+              <ul>
+                <li>A 240 s timeout, and stepping down the model chain on a 504.</li>
+                <li>Gemini's thinking level set to low, which cut judging from about 130 s to 29 to 82 s per clip.</li>
+                <li>A smaller frame sheet for Qwen, asking only the must-pass checks.</li>
+                <li>The unjudged safety net and the 12-minute budget, so a run always ships a video.</li>
+              </ul>
+              <p>The same work exposed a quieter bug. The prompt rewrite kept asking the video model for readable text, which failed again, so I added the per-check fix guidance. Both instructions below come from the judge on the same Granola brief.</p>
+            </div>
+
+            <figure class="figure">
+              <div class="compare">
+                <div class="compare__item">
+                  <p class="label">Without fix guidance (earlier run)</p>
+                  <blockquote>Generate the video prompt specifying that the tablet screen displays clear, legible English text for meeting notes and summaries with correct spelling and typography.</blockquote>
+                  <p class="compare__note">Asks the video model for the one thing it cannot do.</p>
+                </div>
+                <div class="compare__item">
+                  <p class="label">With fix guidance (verified run)</p>
+                  <blockquote>Replace detailed readable text on the tablet with simplified UI icons or reaction shots to avoid text distortion.</blockquote>
+                  <p class="compare__note">Works around the weakness instead.</p>
+                </div>
+              </div>
+              <figcaption><span class="label">From traces.json</span>The "fix" field of each run's first judged take, quoted unedited.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="case-section" aria-labelledby="results">
+          <h2 id="results">Results</h2>
+          <div class="case-section__body">
+            <ul class="metrics" aria-label="Measured results">
+              <li class="metric">
+                <span class="metric__value">3 of 6</span>
+                <span class="metric__name">Runs recovered from a failed first take</span>
+                <span class="metric__context">15 judged takes across 6 runs on my laptop, no human input</span>
+              </li>
+              <li class="metric">
+                <span class="metric__value">10 of 12</span>
+                <span class="metric__name">Failed takes had garbled text</span>
+                <span class="metric__context">The most common failure, across the same 15 takes</span>
+              </li>
+              <li class="metric">
+                <span class="metric__value">29&ndash;82 s</span>
+                <span class="metric__name">Judge time per clip</span>
+                <span class="metric__context">Down from about 130 s after lowering Gemini's thinking level and trying lite models first</span>
+              </li>
+            </ul>
+            <div class="prose">
+              <p>The first verified end-to-end run, on the Granola brief, took 5.4 minutes and cost about $1.40: take 1 failed on garbled text, the prompt was rewritten and take 2 passed every must-pass check. On the day, all three hidden briefs were run, judged and submitted within the 31-minute window, and the system won both the 36 Labs judging-panel vote and the audience vote.</p>
+              <p>The trace data also says where to go next. Garbled text caused 10 of the 12 failures, so the cheapest fix is upstream: tell the planner not to write scenes that need readable text, rather than paying to catch it afterwards.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="case-section" aria-labelledby="limits">
+          <h2 id="limits">Limitations and next steps</h2>
+          <div class="case-section__body">
+            <div class="prose">
+              <ul>
+                <li>The judge was spot-checked frame by frame on two clips, not validated against human labels. On one, 17 of 18 checks agreed (it missed a style break). On the other, it caught the garbled text but passed a clear mid-clip identity swap.</li>
+                <li>15 judged takes across 6 runs shows direction, not a measurement.</li>
+                <li>Watching a whole clip takes 29 to 82 s per take, the largest single cost in a run's time.</li>
+                <li>The frame library uses scenes from copyrighted films: fine for a hackathon demo, not for publishing the outputs.</li>
+              </ul>
+              <h3>What I would build next</h3>
+              <ol>
+                <li>Hand-label about 100 takes and report the judge's agreement per check with confidence intervals, then tune it.</li>
+                <li>A narrow face-identity check on start, middle and end frames, asking one question: is this the same person?</li>
+                <li>Move the garbled-text fix upstream into the planner's rules.</li>
+                <li>A trace analysis script that reports failure frequencies, first-take pass rate, fallback rate, and time and cost per brief.</li>
+                <li>A re-pick route for an unclear product point, sending it back to scene selection instead of a prompt rewrite.</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="case-section" aria-labelledby="team">
+          <h2 id="team">Team</h2>
+          <div class="case-section__body">
+            <div class="prose">
+              <p>Andreas Trolle owned the team repo and implemented the generation pipeline (planner, scene retrieval, rendering), the web UI and most of the presentation. Nisith worked on the frame library. I designed the harness those parts plug into and built its evaluation, feedback routing and reliability layers.</p>
+              <p>The <a href="https://github.com/Misharasapu/no-slop-allowed">public repo</a> is my copy of the team's code. Start with <code>pipeline/judge.py</code> for the judge, <code>failure-modes.md</code> for the taxonomy and <code>decisions.md</code> for the decisions log. The <a href="https://github.com/Andreaswt/no-slop-allowed">original team repo</a> is Andreas's.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <nav class="next wrap" aria-label="Next project">
+        <a href="brompton.html">
+          <span class="label">Next project</span>
+          <span class="next__title">Brompton: tyre wear classification</span>
+        </a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="wrap">
+      <div class="site-footer__grid">
+        <div>
+          <h2>Get in touch</h2>
+          <a class="contact-email" href="mailto:misharasapu@gmail.com">misharasapu@gmail.com</a>
+        </div>
+        <ul class="footer-links">
+          <li><a class="btn btn--ghost" href="https://www.linkedin.com/in/mishara">LinkedIn</a></li>
+          <li><a class="btn btn--ghost" href="https://github.com/Misharasapu">GitHub</a></li>
+        </ul>
+      </div>
+      <div class="site-footer__base">
+        <span>Mishara Sapukotanage</span>
+        <a href="#main">Back to top</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
