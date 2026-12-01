@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>No Slop Allowed hackathon, 1st place | Mishara Sapukotanage</title>
-  <meta name="description" content="1st of 20 teams at the 36 Labs x fal No Slop Allowed hackathon: a self-improving harness that turns a two-line brief into a finished AI video ad. I designed the harness and built its evaluation, feedback and reliability layers.">
+  <meta name="description" content="1st of 20 teams at the 36 Labs x fal No Slop Allowed hackathon: a self-improving harness that turns a short brief into a finished AI video ad. I designed the harness and built its evaluation, feedback and reliability layers.">
   <link rel="canonical" href="https://misharasapu.github.io/no-slop-allowed.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Mishara Sapukotanage">
@@ -48,7 +48,7 @@
       <header class="case__head wrap">
         <a class="back" href="index.html#work"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>All work</a>
         <h1 class="case__title">No Slop Allowed: a self-improving AI video harness</h1>
-        <p class="case__outcome">1st place of 20 teams at the 36 Labs x fal hackathon in London. In six hours we built a system that turns a two-line product brief into a finished video ad with no human input. I designed the harness and built the part that judges every take, explains its verdict and sends each failure back as a specific fix.</p>
+        <p class="case__outcome">1st place of 20 teams at the 36 Labs x fal hackathon in London. In six hours we built a system that turns a short product or brand brief into a finished video ad with no human input. I designed the harness and built the part that judges every take, explains its verdict and sends each failure back as a specific fix.</p>
         <div class="actions">
           <a class="btn btn--ghost" href="https://github.com/Misharasapu/no-slop-allowed">Code on GitHub</a>
         </div>
@@ -89,7 +89,7 @@
             <div class="diagram__lane" role="group" aria-labelledby="lane-gen">
               <p class="label" id="lane-gen">Generation pipeline, built by my teammates</p>
               <ol class="flow" aria-label="Generation pipeline steps">
-                <li class="flow__step"><span class="label">01</span><b>Brief</b><span>Product name, URL and two lines, with no creative direction</span></li>
+                <li class="flow__step"><span class="label">01</span><b>Brief</b><span>Name, URL and a short description, with no creative direction</span></li>
                 <li class="flow__step"><span class="label">02</span><b>Scene</b><span>Embedding search over 339 frames from 16 classic films</span></li>
                 <li class="flow__step"><span class="label">03</span><b>Plan</b><span>An LLM writes concepts; a director pass sharpens the best one</span></li>
                 <li class="flow__step"><span class="label">04</span><b>Frame</b><span>The film frame is outpainted to vertical 9:16</span></li>
@@ -115,8 +115,8 @@
           <h2 id="problem">Problem</h2>
           <div class="case-section__body">
             <div class="prose">
-              <p>Generating an AI video takes seconds. Knowing whether the result is any good, automatically, and doing something useful when it is not, is the hard part. That was the real challenge the hackathon set.</p>
-              <p>The rules made it concrete: a brief goes in and a finished video comes out, with no human input. Three hidden briefs were released live (a fashion house, the hackathon itself and a musician) and had to be run and submitted within 31 minutes, with no manual edits. Only one of the three is a physical product.</p>
+              <p>AI models can already turn a prompt into a video. The real challenge the hackathon set was knowing, automatically, whether the result is any good, and doing something useful when it is not.</p>
+              <p>The rules made it concrete: a brief goes in and a finished video comes out, with no human input. Three hidden briefs were released live (a fashion house, the hackathon itself and a musician) and had to be run and submitted within 20 minutes, with no manual edits. Only one of the three is a physical product.</p>
               <p>Before the harness, a person picked the best take by hand, which the hidden-brief run did not allow. The first automated judge averaged five 1-to-10 scores, so a funny clip with the wrong product could still pass.</p>
             </div>
           </div>
@@ -237,7 +237,7 @@
               <p>The first full end-to-end run crashed, with three failures stacked on top of each other: a 120 s timeout I had set made Gemini return a 504 error, the Qwen fallback request was 2% over Groq's token limit, and with both judges down the run died without a video.</p>
               <ul>
                 <li>A 240 s timeout, and stepping down the model chain on a 504.</li>
-                <li>Gemini's thinking level set to low, which cut judging from about 130 s to 29 to 82 s per clip.</li>
+                <li>Gemini's thinking level set to low, which cut judging from 130 s to an average of 18 s per clip.</li>
                 <li>A smaller frame sheet for Qwen, asking only the must-pass checks.</li>
                 <li>The unjudged safety net and the 12-minute budget, so a run always ships a video.</li>
               </ul>
@@ -277,13 +277,13 @@
                 <span class="metric__context">The most common failure, across the same 15 takes</span>
               </li>
               <li class="metric">
-                <span class="metric__value">29&ndash;82 s</span>
-                <span class="metric__name">Judge time per clip</span>
-                <span class="metric__context">Down from about 130 s after lowering Gemini's thinking level and trying lite models first</span>
+                <span class="metric__value">130 s &rarr; 18 s</span>
+                <span class="metric__name">Average judge time per clip</span>
+                <span class="metric__context">After lowering Gemini's thinking level, averaged over the 14 takes judged after the change</span>
               </li>
             </ul>
             <div class="prose">
-              <p>The first verified end-to-end run, on the Granola brief, took 5.4 minutes and cost about $1.40: take 1 failed on garbled text, the prompt was rewritten and take 2 passed every must-pass check. On the day, all three hidden briefs were run, judged and submitted within the 31-minute window, and the system won both the 36 Labs judging-panel vote and the audience vote.</p>
+              <p>The first verified end-to-end run, on the Granola brief, took 5.4 minutes and cost about $1.40: take 1 failed on garbled text, the prompt was rewritten and take 2 passed every must-pass check. On the day, all three hidden briefs were run, judged and submitted within the 20-minute window, and the system won both the 36 Labs judging-panel vote and the audience vote.</p>
               <p>The trace data also says where to go next. Garbled text caused 10 of the 12 failures, so the cheapest fix is upstream: tell the planner not to write scenes that need readable text, rather than paying to catch it afterwards.</p>
             </div>
           </div>
@@ -296,7 +296,7 @@
               <ul>
                 <li>The judge was spot-checked frame by frame on two clips, not validated against human labels. On one, 17 of 18 checks agreed (it missed a style break). On the other, it caught the garbled text but passed a clear mid-clip identity swap.</li>
                 <li>15 judged takes across 6 runs shows direction, not a measurement.</li>
-                <li>Watching a whole clip takes 29 to 82 s per take, the largest single cost in a run's time.</li>
+                <li>Judge time varies widely: most calls took about 4 s, but one took nearly 3 minutes when the fallback chain had to step down, and the 130 s starting point is a single call.</li>
                 <li>The frame library uses scenes from copyrighted films: fine for a hackathon demo, not for publishing the outputs.</li>
               </ul>
               <h3>What I would build next</h3>
