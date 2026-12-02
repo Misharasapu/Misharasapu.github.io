@@ -57,7 +57,7 @@
           <dl class="spec">
             <div class="spec__row"><dt>Context</dt><dd>Website for Wildcat Hostel, Kataragama, Sri Lanka</dd></div>
             <div class="spec__row"><dt>Live</dt><dd>Since September 2026</dd></div>
-            <div class="spec__row"><dt>Stack</dt><dd>Next.js, React, TypeScript, Tailwind CSS, Hostinger</dd></div>
+            <div class="spec__row"><dt>Stack</dt><dd>Next.js, React, TypeScript, Tailwind CSS, PostHog, Hostinger</dd></div>
             <div class="spec__row"><dt>Status</dt><dd>Live</dd></div>
             <div class="spec__row spec__row--wide"><dt>Links</dt><dd><a href="https://wildcathostel.com">wildcathostel.com</a> &middot; <span class="private">Private code</span></dd></div>
           </dl>
@@ -68,7 +68,7 @@
                 <li class="flow__step"><span class="label">01</span><b>Config file</b><span>Every business fact: name, contact, booking links</span></li>
                 <li class="flow__step"><span class="label">02</span><b>Data files</b><span>Rooms, reviews and other content</span></li>
                 <li class="flow__step"><span class="label">03</span><b>Components</b><span>Hold no business content, only layout</span></li>
-                <li class="flow__step flow__step--out"><span class="label">04</span><b>Seven pages</b><span>Each ends with WhatsApp, Booking.com and Hostelworld booking routes</span></li>
+                <li class="flow__step flow__step--out"><span class="label">04</span><b>Nine pages</b><span>Eight for guests, each with WhatsApp, Booking.com and Hostelworld booking routes, plus a privacy page</span></li>
               </ol>
           </div>
         </div>
@@ -76,14 +76,14 @@
         <div class="case__metrics">
           <ul class="metrics" aria-label="Site facts">
             <li class="metric metric--fact">
-              <span class="metric__value">7</span>
+              <span class="metric__value">9</span>
               <span class="metric__name">Pages</span>
-              <span class="metric__context">Home, About, Rooms, House Rules, Gallery, Location and Contact</span>
+              <span class="metric__context">Home, About, Rooms, House Rules, Safaris, Gallery, Location, Contact and Privacy</span>
             </li>
             <li class="metric metric--fact">
               <span class="metric__value">3</span>
               <span class="metric__name">Booking routes</span>
-              <span class="metric__context">WhatsApp, Booking.com and Hostelworld on every page</span>
+              <span class="metric__context">WhatsApp, Booking.com and Hostelworld on every guest page</span>
             </li>
             <li class="metric metric--fact">
               <span class="metric__value">1</span>
@@ -107,11 +107,16 @@
           <h2 id="approach">Approach</h2>
           <div class="case-section__body">
             <div class="prose">
-              <p>The site is built with Next.js, React and TypeScript and styled with Tailwind CSS, mobile first. The Location page has live Google Maps directions, and every page ends with the three booking routes so a guest is never more than one tap from booking.</p>
+              <p>The site is built with Next.js, React and TypeScript and styled with Tailwind CSS, mobile first. The Location page has Google Maps directions that load only when a visitor asks for them, and every guest page has the three booking routes close to hand.</p>
+              <p>In December 2026 I added product analytics with PostHog, to find out how many visits lead to a booking click and through which channel. A cookie banner gives visitors the choice. If they accept, PostHog uses cookies and can record the visit, with anything typed into a form hidden. If they decline, it only counts visits and clicks, with no cookies and no recording.</p>
             </div>
             <div class="decision">
               <h3>Key decision: keep every business fact out of the components</h3>
               <p>Components never hold content: the name, contact details and booking links live in one config file and the rest in data files, so forking the project for another business means rewriting those files and leaving the components untouched.</p>
+            </div>
+            <div class="decision">
+              <h3>Key decision: load no analytics until the visitor chooses</h3>
+              <p>The usual setup starts tracking as the page loads. Here the analytics code is not even downloaded until someone accepts or declines. An independent Codex review then found a gap: if that download failed, a visitor's "decline" was lost and their earlier "accept" stayed in force. I fixed it so the choice is saved first, and tested it by blocking the download on purpose.</p>
             </div>
           </div>
         </section>
@@ -120,6 +125,7 @@
           <div class="case-section__body">
             <div class="prose">
               <p>The site has been live at <a href="https://wildcathostel.com">wildcathostel.com</a> since September 2026, hosted on Hostinger.</p>
+              <p>Analytics went live on 2 December 2026. Checks on the live site confirmed that nothing reaches PostHog before a choice, that declining sets no cookies, and that booking clicks are counted either way.</p>
             </div>
           </div>
         </section>
@@ -128,7 +134,9 @@
           <div class="case-section__body">
             <div class="prose">
               <ul>
-                <li>There are no traffic or booking numbers yet, so I cannot say whether the site has changed bookings.</li>
+                <li>Analytics has only just started, so there are no traffic or conversion figures to report yet, and I cannot say whether the site has changed bookings.</li>
+                <li>It counts clicks through to a booking channel, not confirmed bookings, and it misses visitors who ignore the banner.</li>
+                <li>It shows how people use the site. It does not send an alert if the site breaks.</li>
                 <li>The template has one site so far, so reuse is a design goal rather than a proven result.</li>
               </ul>
             </div>
